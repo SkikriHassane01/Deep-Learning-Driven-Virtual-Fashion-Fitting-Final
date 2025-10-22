@@ -53,3 +53,6 @@ This script serves as the main command-line entry point for the human parsing pi
 
 2. **run_garment_generation.py**
 This script serves as a straightforward command-line entry point for the garment generation workflow. It initializes the SimpleGarmentGenerator, which is built on top of a Stable Diffusion model. The script then iterates through a hardcoded list of descriptive text prompts, such as "elegant red evening dress." For each prompt, it calls the generator to create a corresponding clothing image. Finally, it saves each successfully generated image to the outputs/garment_generation directory with a descriptive filename and prints a summary of the process.
+
+3. **run_virtual_tryon.py**
+This script serves as the main command-line entry point for the complete virtual try-on workflow. It begins by downloading a test image of a person and initializing the VirtualTryOnPipeline, which integrates both the human parser and the generative inpainting model. The script then iterates through a predefined list of text prompts describing different articles of clothing. For each prompt, it executes the full try-on process on the downloaded image. Finally, it saves each generated composite image to the outputs/virtual_tryon directory and prints a summary of the successful operations.
