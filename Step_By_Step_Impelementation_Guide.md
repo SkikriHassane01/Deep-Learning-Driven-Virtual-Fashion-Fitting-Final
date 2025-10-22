@@ -27,10 +27,10 @@ This script defines two key components for a human parsing model. First, the ASP
 1. **training/losses.py & training/metrics.py**
 - **losses.py**: This script defines several custom loss functions tailored for semantic segmentation. The main EdgeAwareLoss calculates a composite loss by combining cross-entropy for both coarse and refined predictions with a binary cross-entropy loss for edge detection, which it computes on-the-fly. To handle class imbalance, it provides a FocalLoss that focuses training on difficult-to-classify pixels. It also includes a DiceLoss to directly optimize the overlap between predicted and ground-truth masks. Finally, a CombinedLoss function allows for a simple weighted sum of standard cross-entropy and dice losses.
 
-
+- **metrics.py**
 This script provides a static Metrics class for evaluating segmentation model performance using NumPy arrays. It implements standard metrics such as mean Intersection over Union (mIoU), pixel accuracy, per-class accuracy, and the Dice coefficient. The script also includes a function to compute a confusion matrix. A comprehensive helper function aggregates all these metrics into a single dictionary for convenient reporting. Finally, it offers a utility to print a formatted summary of the results, highlighting the best and worst-performing classes.
 
 2. **training/trainer.py**
-This is the engine of your project. This script will bring everything together: it will use config.py for settings, load data with data_loader.py, initialize the model from human_parser.py, and run the training loop using your defined loss and metrics.
+This script defines a comprehensive training pipeline encapsulated within a Trainer class. It orchestrates the model's training loop, which includes a training step with custom loss calculation and mixed-precision support, and a validation step to compute loss and mIoU. The script features a CheckpointManager to save and resume training states, preventing loss of progress. It also incorporates an EarlyStopping mechanism to halt training if the validation performance stagnates, thus preventing overfitting. The main train method runs the entire process, saving the best model based on validation mIoU.
 
 After these steps, you would have a trained human parsing model. You would then repeat a similar process for the garment_generator.py model and finally implement virtual_tryon.py to combine them. The run_*.py scripts would be the final step to make everything easily executable.
