@@ -20,7 +20,7 @@ This script provides an ImageProcessor class with a suite of static methods for 
 define the neural network itself. The virtual try-on process depends on first understanding the person's image.
 
 1. **models/human_parser.py**
-This is the first major model to implement. You would define your semantic segmentation network architecture here (e.g., a U-Net or DeepLab model). This file should contain the Python class for your model, defining its layers and the forward pass.
+This script defines two key components for a human parsing model. First, the ASPP module processes input features in parallel using convolutions at different scales (atrous rates) to capture rich contextual information. The outputs from these parallel branches are then concatenated and fused into a single powerful feature map. This feature map is passed to the SelfCorrectionModule, which has two functions. It first predicts the boundaries or edges between different body parts. Finally, it uses these predicted edges to refine the initial segmentation, producing a more accurate and boundary-aware final output.
 
 # Step 3: The Training Infrastructure
 
