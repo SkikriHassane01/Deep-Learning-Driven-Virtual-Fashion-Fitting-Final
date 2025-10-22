@@ -25,7 +25,10 @@ This script defines two key components for a human parsing model. First, the ASP
 # Step 3: The Training Infrastructure
 
 1. **training/losses.py & training/metrics.py**
-Define how you will measure your model's performance. Implement your loss function (like CrossEntropyLoss) in losses.py and your evaluation metric (like mIoU) in metrics.py.
+- **losses.py**: This script defines several custom loss functions tailored for semantic segmentation. The main EdgeAwareLoss calculates a composite loss by combining cross-entropy for both coarse and refined predictions with a binary cross-entropy loss for edge detection, which it computes on-the-fly. To handle class imbalance, it provides a FocalLoss that focuses training on difficult-to-classify pixels. It also includes a DiceLoss to directly optimize the overlap between predicted and ground-truth masks. Finally, a CombinedLoss function allows for a simple weighted sum of standard cross-entropy and dice losses.
+
+
+This script provides a static Metrics class for evaluating segmentation model performance using NumPy arrays. It implements standard metrics such as mean Intersection over Union (mIoU), pixel accuracy, per-class accuracy, and the Dice coefficient. The script also includes a function to compute a confusion matrix. A comprehensive helper function aggregates all these metrics into a single dictionary for convenient reporting. Finally, it offers a utility to print a formatted summary of the results, highlighting the best and worst-performing classes.
 
 2. **training/trainer.py**
 This is the engine of your project. This script will bring everything together: it will use config.py for settings, load data with data_loader.py, initialize the model from human_parser.py, and run the training loop using your defined loss and metrics.
