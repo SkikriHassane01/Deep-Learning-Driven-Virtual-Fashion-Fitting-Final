@@ -56,3 +56,117 @@ This script serves as a straightforward command-line entry point for the garment
 
 3. **run_virtual_tryon.py**
 This script serves as the main command-line entry point for the complete virtual try-on workflow. It begins by downloading a test image of a person and initializing the VirtualTryOnPipeline, which integrates both the human parser and the generative inpainting model. The script then iterates through a predefined list of text prompts describing different articles of clothing. For each prompt, it executes the full try-on process on the downloaded image. Finally, it saves each generated composite image to the outputs/virtual_tryon directory and prints a summary of the successful operations.
+
+# Step 5: Web Application Integration
+
+### 1. Django Project Creation
+Creates Django project structure with settings, URLs, and WSGI configuration.
+```python
+# 1. Create Django project
+django-admin startproject virtualtryon_web .
+
+# verify installation
+python manager.py runserver
+```
+
+### 2. Create App
+Creates a Django app that will contain models, views, and business logic for the virtual try-on functionality.
+```python
+# Create app for try-on functionality
+python manage.py startapp tryon_app
+```
+
+#### 3. Update Settings
+Edit settings.py to register app.
+Registers our app, sets up paths for ML code integration, and configures media/static file handling.
+- update the installed app
+```python
+INSTALLED_APPS = [
+    ## Default Django Apps
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    ---> Add this
+    ## Custom Apps
+    'tryon_app'
+]
+```
+
+- in the template add this 
+```python
+TEMPLATES = [
+    ...
+    'DIRS': [BASE_DIR / 'templates'],
+    ....
+]
+```
+
+- add static and media file 
+```python
+STATIC_URL = 'static/'
+STATICFILES_DIRS = [BASE_DIR / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# Media files
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+```
+
+- add file upload setting 
+```python 
+FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024  # 10MB
+DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024   # 10MB
+```
+
+- add AI Model Configuration
+```python
+# AI Model Configuration
+MODEL_ROOT = BASE_DIR.parent / 'model'
+HUMAN_PARSER_MODEL_PATH = MODEL_ROOT / 'human_parser_model.pth'
+```
+- Authentication settings
+
+```python
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'index'
+LOGOUT_REDIRECT_URL = 'index'
+```
+* `LOGIN_URL = 'login'` — where Django sends unauthenticated users (e.g., when @login_required is used).
+* `LOGIN_REDIRECT_URL = 'index'` — default destination after a successful login when no next param is provided.
+* `LOGOUT_REDIRECT_URL = 'index'` — page to send users to after they log out.
+
+
+- Logging Configuration
+```python
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'root': {
+        'handlers': ['console'],
+        'level': 'INFO',
+    },
+    'loggers': {
+        'tryon_app': {
+            'handlers': ['console'],
+            'level': 'INFO',
+            'propagate': False,
+        },
+    },
+}
+```
+#### 4. Create Directories
+```bash
+mkdir -p media/uploads media/results
+mkdir -p static/css static/js static/images
+mkdir -p templates/registration
+```
+#### 5. Update Settings
+#### 6. Update Settings
