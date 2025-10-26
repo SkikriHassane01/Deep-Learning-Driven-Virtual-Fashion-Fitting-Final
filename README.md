@@ -1,0 +1,137 @@
+# 👗 Virtual Fashion Try-On
+
+An AI-powered web application that lets you virtually try on clothes
+
+![Python Version](https://img.shields.io/badge/python-3.8+-blue.svg)
+![Django Version](https://img.shields.io/badge/django-5.2.6-green.svg)
+
+---
+
+## 🎯 What is This?
+
+Upload a photo of yourself and a prompt of the clothing, and our AI will show you how the clothes would look on you.
+
+---
+
+## ✨ Features
+
+- 🤖 **AI-Powered**: Advanced machine learning for realistic results
+- 📸 **Simple Upload**: Just drag and drop your images
+- ⚡ **Fast Processing**: Results in under 30 seconds
+- 💾 **Save Results**: Download and keep your virtual try-ons
+- 🔐 **User Accounts**: Track your history with optional login
+
+---
+
+## 🚀 Quick Start
+
+### 1. Install Python Requirements
+
+```bash
+# Clone the repository
+git clone <your-repo-url>
+cd FinalVirtual_fashion
+
+# Create virtual environment
+python -m venv venv
+
+# Activate it
+# Windows:
+venv\Scripts\activate
+# Mac/Linux:
+source venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+### 2. Set Up Database
+
+```bash
+cd webapp
+python manage.py migrate
+```
+
+### 3. Run the Application
+
+```bash
+python manage.py runserver
+```
+
+Visit: **http://localhost:8000**
+
+---
+
+## 🔧 Configuration
+
+### Basic Settings (settings.py)
+
+```python
+# Maximum upload size
+FILE_UPLOAD_MAX_MEMORY_SIZE = 10MB
+
+# Media files location
+MEDIA_ROOT = BASE_DIR / 'media'
+
+# AI model path
+MODEL_ROOT = BASE_DIR.parent / 'model'
+```
+---
+
+## 🛠️ Technology Stack
+
+| Component | Technology |
+|-----------|-----------|
+| **Backend** | Django 5.2.6 |
+| **AI/ML** | PyTorch |
+| **Frontend** | HTML5, CSS3, JavaScript |
+| **Database** | SQLite
+| **Image Processing** | Pillow (PIL) |
+| **Server** | Django Dev Server / Gunicorn |
+
+## 🤝 Contributing
+
+Contributions are welcome! Here's how:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+---
+
+## 📝 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+---
+
+## ⭐ Star This Project
+
+If you find this project useful, please consider giving it a star on GitHub!
+
+---
+
+## Quick Command Reference
+
+```bash
+# Setup
+python -m venv venv
+venv\Scripts\activate  # Windows
+source venv/bin/activate  # Mac/Linux
+pip install -r requirements.txt
+
+# Database
+python manage.py migrate
+python manage.py createsuperuser
+
+# Run
+python manage.py runserver
+
+# Test
+python manage.py test
+
+# Deploy
+python manage.py collectstatic
+```
