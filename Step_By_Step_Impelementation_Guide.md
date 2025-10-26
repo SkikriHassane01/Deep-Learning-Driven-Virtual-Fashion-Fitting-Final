@@ -195,3 +195,13 @@ clean, robust service that tries to use the full AI pipeline when possible, logs
 Creates views for home page, generation interface, and API processing endpoint. and user authentication
 
 #### 10. Configure URLs
+Sets up URL routing for application views and Django's built-in auth views.
+
+#### 11. Templates
+Creates HTML templates for the web interface, with base layout and specific views.
+
+#### 12. Create JavaScript
+Handles AJAX submission of try-on form and updates UI with results.
+
+#### 13. Create CSS
+Adds styling for the web interface.
