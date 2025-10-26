@@ -205,3 +205,20 @@ Handles AJAX submission of try-on form and updates UI with results.
 
 #### 13. Create CSS
 Adds styling for the web interface.
+
+#### 14. Final Configuration Steps
+```python
+# Collect static files (for production)
+python manage.py collectstatic
+```
+
+#### 15. Run the Server
+```python
+python manage.py runserver
+```
+
+#### 16. Deployment Preparation
+Create the production settings
+```
+virtual_tryon/settings/production.py
+```` 
