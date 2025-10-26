@@ -163,10 +163,12 @@ LOGGING = {
 }
 ```
 #### 4. Create Directories
+ Creates directory structure for media files, static assets, and templates.
 ```bash
 mkdir -p media/uploads media/results
 mkdir -p static/css static/js static/images
 mkdir -p templates/registration
 ```
-#### 5. Update Settings
+#### 5.  Define Models
+Defines models to store user uploads and virtual try-on results.
 #### 6. Update Settings
