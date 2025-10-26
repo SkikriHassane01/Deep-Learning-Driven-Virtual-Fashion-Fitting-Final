@@ -190,3 +190,8 @@ python manage.py createsuperuser
 Creates service layer to encapsulate ML model initialization and processing.
 
 clean, robust service that tries to use the full AI pipeline when possible, logs detailed diagnostics, and falls back to a simple transformation when dependencies or models are missing.
+
+#### 9. Create Views
+Creates views for home page, generation interface, and API processing endpoint. and user authentication
+
+#### 10. Configure URLs
