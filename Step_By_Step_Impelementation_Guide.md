@@ -173,3 +173,20 @@ mkdir -p templates/registration
 Defines models to store user uploads and virtual try-on results.
 #### 6. Register Models in Admin
 Makes our models visible and manageable in Django admin interface.
+#### 7. Create Migrations and Database
+Creates database schema based on our models and sets up an admin user.
+```python
+# Create migrations
+python manage.py makemigrations
+
+# Apply migrations (creates database)
+python manage.py migrate
+
+# Create superuser for admin access
+python manage.py createsuperuser
+# Follow prompts to create username, email, password
+```
+#### 8. ML Service Layer
+Creates service layer to encapsulate ML model initialization and processing.
+
+clean, robust service that tries to use the full AI pipeline when possible, logs detailed diagnostics, and falls back to a simple transformation when dependencies or models are missing.
