@@ -27,6 +27,19 @@ DEBUG = True
 
 ALLOWED_HOSTS = ['*']
 
+# CSRF Settings - Add trusted origins
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.litng.ai',
+    'https://*.cloudspaces.litng.ai',
+    'http://localhost:8000',
+    'http://127.0.0.1:8000',
+]
+
+# CSRF Cookie Settings
+CSRF_COOKIE_SECURE = False  # Set to True in production with HTTPS
+CSRF_COOKIE_HTTPONLY = False
+CSRF_COOKIE_SAMESITE = 'Lax'
+
 
 # Application definition
 
