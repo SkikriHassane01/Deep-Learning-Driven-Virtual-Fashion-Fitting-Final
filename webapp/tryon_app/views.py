@@ -73,11 +73,11 @@ def upload_view(request):
         # Simple validation
         if not image_file:
             messages.error(request, 'Please select an image to upload.')
-            return redirect('index')
+            return redirect('generate')
         
         if not clothing_prompt:
             messages.error(request, 'Please enter a description of the desired clothing.')
-            return redirect('index')
+            return redirect('generate')
         
         try:
             # Create database record
@@ -129,7 +129,6 @@ def result_view(request, result_id):
         request.META.get('HTTP_REFERER') and 
         'progress' not in request.META.get('HTTP_REFERER', '')):
         # Only show processing page if result was just created
-        from django.utils import timezone
         time_diff = (timezone.now() - tryon_result.created_at).total_seconds()
         if time_diff < 300:  # Less than 5 minutes old
             logger.info(f"Showing processing status for recent result {result_id}")
@@ -229,8 +228,8 @@ def process_image_background(result_id):
             tryon_result.processing_status = 'failed'
             tryon_result.error_message = str(e)
             tryon_result.save()
-        except:
-            pass
+        except Exception as inner_err:
+            logger.error(f"Failed to persist error status for result {result_id}: {inner_err}")
 
 
 # Authentication Views

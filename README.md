@@ -1,153 +1,118 @@
-# 👗 Virtual Fashion Try-On
+# Virtual Fashion Try-On — Deep Learning & Generative AI
 
-A professional **AI-powered virtual fashion try-on system** that enables users to visualize clothing on themselves through advanced computer vision and generative AI. The system combines human body parsing, garment generation, and virtual try-on synthesis to create realistic fashion previews.
+[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://python.org)
+[![PyTorch](https://img.shields.io/badge/PyTorch-DeepLab%20%2B%20SD-8B5CF6)](https://pytorch.org/)
+[![Django](https://img.shields.io/badge/Django-5.2.6-10B981?logo=django&logoColor=white)](https://www.djangoproject.com/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-06B6D4?logo=docker&logoColor=white)](Dockerfile)
+[![License: MIT](https://img.shields.io/badge/License-MIT-64748B)](LICENSE)
 
-![Python Version](https://img.shields.io/badge/python-3.8+-blue.svg)
-![Django Version](https://img.shields.io/badge/django-5.2.6-green.svg)
+An end-to-end **AI-powered virtual fashion fitting system** built during a Deep Learning Computer Vision internship at **Technocolabs**. Upload an upper-body portrait and describe any garment in natural language — the pipeline segments body regions with **DeepLab + self-correction**, synthesizes prompt-guided apparel using **Stable Diffusion**, and blends the result seamlessly through a **Django 5.2** web application.
+
+<p align="center">
+  <img src="assets/demo.gif" alt="Virtual Fashion Try-On Live Pipeline Demo" width="720" />
+</p>
 
 ---
 
-## 🎯 What is This?
+## Pipeline Architecture
 
-Upload a photo of yourself and a prompt of the clothing, and our AI will show you how the clothes would look on you.
-
----
-
-## ✨ Features
-
-## ✨ Core Features
-1. **Human Body Parsing**: Advanced segmentation using DeepLab-style architecture with self-correction
-2. **Text-to-Garment Generation**: AI-powered clothing generation from text descriptions using Stable Diffusion
-3. **Virtual Try-On Synthesis**: Realistic blending of generated garments with user photos
-4. **Web Interface**: Professional Django-based web application
-5. **Model Training Pipeline**: Complete training infrastructure for all AI components
----
-
-## 🚀 Quick Start
-
-### 1. Install Python Requirements
-
-```bash
-# Clone the repository
-git clone <your-repo-url>
-cd FinalVirtual_fashion
-
-# Create virtual environment
-python -m venv venv
-
-# Activate it
-# Windows:
-venv\Scripts\activate
-# Mac/Linux:
-source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
+```text
+Subject Portrait + Text Prompt
+   │
+   ├─► 1. Human Body Parsing       (src/models/human_parser.py — DeepLabV3+ with self-correction)
+   ├─► 2. Text-to-Garment Synthesis (src/models/garment_generator.py — Stable Diffusion inpainting)
+   ├─► 3. Virtual Try-On Blending  (src/models/virtual_tryon.py — Mask-guided alignment & edge blending)
+   └─► 4. Web Portal & History     (webapp/ — Django 5.2, async background jobs, user profiles)
 ```
 
-### 2. Set Up Database
+---
+
+## Core Capabilities
+
+- **Human Body Parsing**: Multi-class semantic body segmentation (hair, face/skin, upper-garment mask, arms) with automated mask refinement.
+- **Prompt-Driven Garment Synthesis**: Generate tailored jackets, dresses, knitwear, and streetwear directly from natural language descriptions via Stable Diffusion.
+- **Mask-Guided Virtual Try-On**: Preserves identity, facial details, folded arms, and lighting folds while replacing only the target clothing region.
+- **Full-Stack Django Web Portal**: Includes authentication, interactive outfit templates, async background generation, fallback demo mode, and user try-on history.
+- **Complete Training Infrastructure**: Modular PyTorch training loop, custom losses, and evaluation metrics under `src/training/`.
+
+---
+
+## Quick Start
+
+### Local Setup
 
 ```bash
+git clone https://github.com/SkikriHassane01/Deep-Learning-Driven-Virtual-Fashion-Fitting-Final.git
+cd Deep-Learning-Driven-Virtual-Fashion-Fitting-Final
+
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
 cd webapp
 python manage.py migrate
-```
-
-### 3. Run the Application
-
-```bash
 python manage.py runserver
 ```
 
-Visit: **http://localhost:8000**
+Visit **http://localhost:8000** in your browser.
 
----
-
-## 🔧 Configuration
-
-### Basic Settings (settings.py)
-
-```python
-# Maximum upload size
-FILE_UPLOAD_MAX_MEMORY_SIZE = 10MB
-
-# Media files location
-MEDIA_ROOT = BASE_DIR / 'media'
-
-# AI model path
-MODEL_ROOT = BASE_DIR.parent / 'model'
-```
----
-
-## 🛠️ Technology Stack
-
-| Component | Technology |
-|-----------|-----------|
-| **Backend** | Django 5.2.6 |
-| **AI/ML** | PyTorch |
-| **Frontend** | HTML5, CSS3, JavaScript |
-| **Database** | SQLite
-| **Image Processing** | Pillow (PIL) |
-| **Server** | Django Dev Server / Gunicorn |
-
-## 📋 Usage
-
-### Web Interface
-1. Navigate to the web application
-2. Upload a clear upper-body photo
-3. Enter a text description of desired clothing
-4. Click "Generate" to create virtual try-on
-5. Download or share your result
-
-## 🤝 Contributing
-
-Contributions are welcome! Here's how:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
----
-
-## 📝 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
----
-
-## ⭐ Star This Project
-
-If you find this project useful, please consider giving it a star on GitHub!
-
----
-
-## Quick Command Reference
+### Docker Deployment
 
 ```bash
-# Setup
-python -m venv venv
-venv\Scripts\activate  # Windows
-source venv/bin/activate  # Mac/Linux
-pip install -r requirements.txt
-
-# Database
-python manage.py migrate
-python manage.py createsuperuser
-
-# Run
-python manage.py runserver
-
-# Test
-python manage.py test
-
-# Deploy
-python manage.py collectstatic
+docker build -t virtual-fashion-tryon .
+docker run -p 8000:8000 \
+  -e DJANGO_DEBUG=False \
+  -e DJANGO_SECRET_KEY="replace-with-secure-key" \
+  virtual-fashion-tryon
 ```
 
-## key concepts used in this project 
-- Semantic segmentation
-- Human pose estimation
-- Generative adversarial networks
-- Diffusion models
-- Image inpainting
+---
+
+## Configuration
+
+Environment variables supported by [`webapp/virtual_tryon/settings.py`](webapp/virtual_tryon/settings.py):
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `DJANGO_SECRET_KEY` | dev fallback key | Cryptographic signing key (override in production) |
+| `DJANGO_DEBUG` | `True` | Toggle Django debug mode |
+| `DJANGO_ALLOWED_HOSTS` | `*` | Comma-separated list of allowed hostnames |
+| `HUMAN_PARSER_MODEL_PATH` | `model/human_parser_model.pth` | Path to trained DeepLab checkpoint |
+
+---
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| **Deep Learning & CV** | PyTorch, DeepLabV3+, Stable Diffusion (`diffusers`), OpenCV, Pillow |
+| **Web Backend** | Django 5.2.6, SQLite, Threaded Async Inference |
+| **Frontend** | HTML5, Bootstrap 5, Glassmorphism CSS3, Vanilla JS |
+| **Packaging** | Docker, Gunicorn |
+
+---
+
+## Repository Structure
+
+```text
+├── src/
+│   ├── models/        # human_parser.py, garment_generator.py, virtual_tryon.py
+│   ├── training/      # trainer.py, losses.py, metrics.py
+│   ├── inference/     # predictor.py
+│   └── utils/         # config.py, data_loader.py, image_processing.py, visualization.py
+├── webapp/
+│   ├── virtual_tryon/ # Django project settings & routing
+│   ├── tryon_app/     # Views, models, AI service integration & tests
+│   ├── templates/     # Home, generator studio, results & auth templates
+│   └── static/        # EternaCloud glassmorphism CSS, JS & hero portrait
+├── docs/              # Setup, deep learning theory & dataset guides
+├── assets/demo.gif    # Interactive pipeline walkthrough
+├── Dockerfile
+└── requirements.txt
+```
+
+---
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
